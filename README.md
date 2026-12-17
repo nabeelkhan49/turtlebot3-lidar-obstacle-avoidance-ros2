@@ -6,7 +6,11 @@ Everything runs in simulation (Gazebo Harmonic), so no real robot is needed.
 
 ## Demo
 
-[Watch the demo video](media/demo.mp4)
+
+
+https://github.com/user-attachments/assets/a2d0a622-e747-441f-b9a2-ca24a53ea95a
+
+
 
 ## Overview
 
