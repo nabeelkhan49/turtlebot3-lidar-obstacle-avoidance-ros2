@@ -1,0 +1,37 @@
+<launch>
+    <arg name="world_launch"
+         default="turtlebot3_world.launch.py"
+         description="or turtlebot3_house.launch.py"/>
+
+    <arg name="stop_dist" default="0.5"/>
+    <arg name="forward_speed" default="0.15"/>
+    <arg name="turn_speed" default="0.6"/>
+    <arg name="rviz" default="true" description="start RViz2"/>
+
+    <set_env name="TURTLEBOT3_MODEL" value="burger"/>
+
+    <!-- Gazebo + TurtleBot3 -->
+    <include file="$(find-pkg-share turtlebot3_gazebo)/launch/$(var world_launch)"/>
+
+    <node pkg="obstacle_avoidance"
+          exec="avoider"
+          name="avoider"
+          output="screen">
+
+        <param name="use_sim_time" value="true"/>
+        <param name="stop_dist" value="$(var stop_dist)"/>
+        <param name="forward_speed" value="$(var forward_speed)"/>
+        <param name="turn_speed" value="$(var turn_speed)"/>
+    </node>
+
+    <node pkg="rviz2"
+          exec="rviz2"
+          name="rviz2"
+          output="screen"
+          args="-d $(find-pkg-share obstacle_avoidance)/rviz/avoid.rviz"
+          if="$(var rviz)">
+
+        <param name="use_sim_time" value="true"/>
+    </node>
+
+</launch>
